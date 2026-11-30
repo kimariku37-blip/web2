@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+
+    <!-- スマホ対応 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- ブラウザのタブに表示されるタイトル -->
+    <title>探索者作成アプリ</title>
+
+    <!-- CSS読込み -->
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+    <!-- タイトル部分 -->
+    <header>
+        <p>INVESTIGATOR RECORD</p>
+        <h1>探索者作成アプリ</h1>
+        <p>未知なる恐怖に立ち向かう探索者を作成せよ。</p>
+    </header>
+
+    <main>
+
+        <!--
+            入力画面
+            createCharacter()実行後は非表示になる
+        -->
+        <section id="creation-screen" class="panel">
+
+            <h2>探索者の基本情報</h2>
+
+            <!--
+                入力フォーム
+                submit時にcreateCharacter()が実行される
+            -->
+            <form id="character-form" novalidate>
+
+                <!-- JSのnameInputで取得 -->
+                <label for="name">名前</label>
+                <input type="text" id="name" placeholder="探索者の名前">
+
+                <!-- JSのageInputで取得 -->
+                <label for="age">年齢</label>
+                <input type="number" id="age" placeholder="年齢を入力">
+
+                <!-- JSのgenderSelectで取得 -->
+                <label for="gender">性別</label>
+                <select id="gender">
+                    <option value="">選択してください</option>
+                    <option value="男性">男性</option>
+                    <option value="女性">女性</option>
+                    <option value="その他">その他</option>
+                    <option value="不明">不明</option>
+                </select>
+
+                <!-- JSのoccupationSelectで取得 -->
+                <label for="occupation">職業</label>
+                <select id="occupation">
+                    <option value="">選択してください</option>
+                    <option value="探偵">探偵</option>
+                    <option value="警察官">警察官</option>
+                    <option value="医師">医師</option>
+                    <option value="ジャーナリスト">ジャーナリスト</option>
+                    <option value="研究者">研究者</option>
+                    <option value="教師">教師</option>
+                    <option value="エンジニア">エンジニア</option>
+                    <option value="大学生">大学生</option>
+                    <option value="フリーター">フリーター</option>
+                    <option value="その他">その他</option>
+                </select>
+
+                <h2>能力値</h2>
+                <p>各能力値に数値を設定してください。</p>
+
+                <div class="stats">
+
+                    <!-- JSのstrInputで取得 -->
+                    <div class="stat">
+                        <label for="str">STR（筋力）</label>
+                        <input type="number" id="str" value="50">
+                    </div>
+
+                    <!-- JSのconInputで取得 -->
+                    <div class="stat">
+                        <label for="con">CON（体力）</label>
+                        <input type="number" id="con" value="50">
+                    </div>
+
+                    <!-- JSのpowInputで取得 -->
+                    <div class="stat">
+                        <label for="pow">POW（精神力）</label>
+                        <input type="number" id="pow" value="50">
+                    </div>
+
+                    <!-- JSのdexInputで取得 -->
+                    <div class="stat">
+                        <label for="dex">DEX（敏捷性）</label>
+                        <input type="number" id="dex" value="50">
+                    </div>
+
+                    <!-- JSのappInputで取得 -->
+                    <div class="stat">
+                        <label for="app">APP（外見）</label>
+                        <input type="number" id="app" value="50">
+                    </div>
+
+                    <!-- JSのsizInputで取得 -->
+                    <div class="stat">
+                        <label for="siz">SIZ（体格）</label>
+                        <input type="number" id="siz" value="50">
+                    </div>
+
+                    <!-- JSのintInputで取得 -->
+                    <div class="stat">
+                        <label for="int">INT（知性）</label>
+                        <input type="number" id="int" value="50">
+                    </div>
+
+                    <!-- JSのeduInputで取得 -->
+                    <div class="stat">
+                        <label for="edu">EDU（教育）</label>
+                        <input type="number" id="edu" value="50">
+                    </div>
+
+                </div>
+
+                <h2>探索者の設定</h2>
+
+                <!-- JSのdescriptionInputで取得 -->
+                <label for="description">人物設定</label>
+                <textarea
+                    id="description"
+                    rows="5"
+                    placeholder="経歴、性格、過去の出来事など"
+                ></textarea>
+
+                <h2>探索者画像</h2>
+
+                <!-- JSのimageInputで取得 -->
+                <label for="image-input">画像を選択してください</label>
+
+                <input
+                    type="file"
+                    id="image-input"
+                    accept="image/*"
+                >
+
+                <!-- previewImage()で表示される画像 -->
+                <img
+                    id="image-preview"
+                    class="hidden"
+                    alt="選択した画像"
+                >
+
+                <!-- JSがエラーメッセージを書き込む場所 -->
+                <p id="error-message"></p>
+
+                <!--
+                    押すとフォーム送信
+                    createCharacter()が実行される
+                -->
+                <button type="submit">
+                    探索者を作成する
+                </button>
+
+            </form>
+
+        </section>
+
+        <!--
+            結果画面
+            初期状態ではhiddenで非表示
+            createCharacter()で表示される
+        -->
+        <section id="result-screen" class="panel hidden">
+
+            <h2>探索者シート</h2>
+
+            <!-- createCharacter()で画像表示 -->
+            <img
+                id="character-image"
+                class="hidden"
+                alt="探索者の画像"
+            >
+
+            <h3>基本情報</h3>
+
+            <!-- createCharacter()が値を書き込む -->
+            <p>名前：<span id="result-name"></span></p>
+            <p>年齢：<span id="result-age"></span> 歳</p>
+            <p>性別：<span id="result-gender"></span></p>
+            <p>職業：<span id="result-occupation"></span></p>
+
+            <h3>能力値</h3>
+
+            <div class="stats">
+
+                <!-- createCharacter()が能力値を書き込む -->
+                <div class="stat">
+                    <p>STR</p>
+                    <p id="result-str"></p>
+                </div>
+
+                <div class="stat">
+                    <p>CON</p>
+                    <p id="result-con"></p>
+                </div>
+
+                <div class="stat">
+                    <p>POW</p>
+                    <p id="result-pow"></p>
+                </div>
+
+                <div class="stat">
+                    <p>DEX</p>
+                    <p id="result-dex"></p>
+                </div>
+
+                <div class="stat">
+                    <p>APP</p>
+                    <p id="result-app"></p>
+                </div>
+
+                <div class="stat">
+                    <p>SIZ</p>
+                    <p id="result-siz"></p>
+                </div>
+
+                <div class="stat">
+                    <p>INT</p>
+                    <p id="result-int"></p>
+                </div>
+
+                <div class="stat">
+                    <p>EDU</p>
+                    <p id="result-edu"></p>
+                </div>
+
+            </div>
+
+            <h3>探索者の状態</h3>
+
+            <div class="status">
+
+                <!-- createCharacter()が計算して表示 -->
+                <div class="stat">
+                    <p>SAN（正気度）</p>
+                    <p id="result-san"></p>
+                </div>
+
+                <div class="stat">
+                    <p>HP（耐久力）</p>
+                    <p id="result-hp"></p>
+                </div>
+
+                <div class="stat">
+                    <p>MP（マジックポイント）</p>
+                    <p id="result-mp"></p>
+                </div>
+
+            </div>
+
+            <h3>人物設定</h3>
+
+            <!-- createCharacter()が人物設定を書き込む -->
+            <p id="result-description"></p>
+
+            <!-- backToCreation()を実行 -->
+            <button id="back-button" type="button">
+                作成画面に戻る
+            </button>
+
+        </section>
+
+    </main>
+
+    <!-- JavaScript読込み -->
+    <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>映画チケット予約フォーム</title>
+</head>
+<body>
+    <h1>映画チケット予約フォーム</h1>
+
+    <form id="reservation-form" novalidate>
+        <p>
+            <label for="customer-name">予約者名</label>
+            <input type="text" id="customer-name">
+        </p>
+
+        <p>
+            <label for="movie">作品</label>
+            <select id="movie">
+                <option value="">選択してください</option>
+                <option value="月面探査">月面探査</option>
+                <option value="最後の探偵">最後の探偵</option>
+                <option value="星空の約束">星空の約束</option>
+            </select>
+        </p>
+
+        <p>
+            <label for="quantity">チケット枚数</label>
+            <input type="number" id="quantity">
+        </p>
+
+        <p id="error-message" style="color: red;"></p>
+
+        <button type="submit">予約する</button>
+    </form>
+
+    <script src="script.js"></script>
+</body>
+</html>
